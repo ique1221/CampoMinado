@@ -1,0 +1,189 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- SIDEBAR (RANKING) --- */
+#sidebar {
+    width: 300px;
+    background-color: #1e293b;
+    color: white;
+    transition: width 0.3s ease;
+    overflow-y: auto;
+}
+
+#sidebar.collapsed {
+    width: 60px;
+}
+
+#sidebar.collapsed #ranking-table,
+#sidebar.collapsed h2 {
+    display: none;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #334155;
+}
+
+#toggle-sidebar {
+    background: #334155;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+#ranking-table th, #ranking-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+}
+
+/* --- ÁREA PRINCIPAL --- */
+#game-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    align-items: center;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+/* --- TABULEIRO (MATRIZ) --- */
+#board-container {
+    background: #bdbdbd;
+    padding: 10px;
+    border: 3px solid #7b7b7b;
+    border-radius: 4px;
+    box-shadow: inset 2px 2px 0px #fff, inset -2px -2px 0px #7b7b7b;
+}
+
+#board {
+    display: grid;
+    /* As colunas serão definidas via JS baseado no nível */
+    gap: 1px;
+    background: #7b7b7b;
+}
+
+.cell {
+    width: 30px;
+    height: 30px;
+    background-color: #c0c0c0;
+    border: 2px solid;
+    border-color: #fff #7b7b7b #7b7b7b #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.cell.revealed {
+    
+    background-color: #e0e0e0;
+    border: 1px solid #999;
+}
+
+/* Efeito de "afundar" controlado pelo JavaScript */
+.cell.pressed-visual {
+    border-color: #7b7b7b #fff #fff #7b7b7b;
+    background-color: #d0d0d0;
+}
+
+.cell.bomb {
+    background-color: red;
+}
+
+/* Cores dos números */
+.cell[data-num="1"] { color: blue; }
+.cell[data-num="2"] { color: green; }
+.cell[data-num="3"] { color: red; }
+.cell[data-num="4"] { color: darkblue; }
+.cell[data-num="5"] { color: darkred; }
+
+/* --- MODAIS --- */
+.hidden { display: none !important; }
+
+#modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    position: relative;
+    width: 350px;
+}
+
+#close-modal {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: none; border: none; cursor: pointer;
+    font-size: 18px;
+}
+
+.input-group {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.input-group input {
+    width: 100%; padding: 8px; margin-top: 5px;
+}
+
+#btn-salvar-ranking {
+    background: #28a745; color: white;
+    border: none; padding: 10px 20px;
+    cursor: pointer; border-radius: 4px;
+    width: 100%; font-weight: bold;
+}
+#btn-salvar-ranking.perdeu { background: #dc3545; }

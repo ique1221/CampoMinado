@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campo Minado</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Importação obrigatória do jQuery solicitada no trabalho -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <div id="app-container">
+        <!-- Menu Lateral: Ranking -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <h2>RANKING</h2>
+                <button id="toggle-sidebar">←→</button>
+            </div>
+            <table id="ranking-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Jogador</th>
+                        <th>Tempo</th>
+                        <th>Nível</th>
+                    </tr>
+                </thead>
+                <tbody id="ranking-body">
+                    <!-- Preenchido via JS -->
+                </tbody>
+            </table>
+        </aside>
+
+        <!-- Área Principal do Jogo -->
+        <main id="game-area">
+            <header class="game-header">
+                <div class="control-group">
+                    <label for="level-select">Nível:</label>
+                    <select id="level-select">
+                        <option value="facil">Fácil</option>
+                        <option value="moderado">Moderado</option>
+                        <option value="dificil">Difícil</option>
+                    </select>
+                </div>
+                <div class="timer-display">⏱️ <span id="timer">00:00</span></div>
+                <div class="bomb-display">🚩 <span id="flags-left">10</span></div>
+            </header>
+
+            <div id="board-container">
+                <div id="board"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modais de Fim de Jogo -->
+    <div id="modal-overlay" class="hidden">
+        <div id="modal-content">
+            <button id="close-modal">✖</button>
+            <div id="modal-icon"></div>
+            <h2 id="modal-title"></h2>
+            <p id="modal-message"></p>
+            
+            <div class="input-group">
+                <label for="player-name">Informe seu nome para entrar no ranking:</label>
+                <input type="text" id="player-name" placeholder="Seu nome">
+            </div>
+            <button id="btn-salvar-ranking">SALVAR</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
